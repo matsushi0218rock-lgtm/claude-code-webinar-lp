@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3D2415"/>
+      <stop offset="0.55" stop-color="#C15F3C"/>
+      <stop offset="1" stop-color="#D97757"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0A07E"/>
+      <stop offset="1" stop-color="#A84B2C"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="0.5" cy="0.1" r="0.9">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E1A0F"/>
+      <stop offset="1" stop-color="#1d0f08"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#spot)"/>
+
+  <!-- soft bokeh dots -->
+  <g opacity="0.18" fill="#ffffff">
+    <circle cx="180" cy="140" r="46"/>
+    <circle cx="1420" cy="110" r="60"/>
+    <circle cx="1300" cy="260" r="28"/>
+    <circle cx="320" cy="300" r="22"/>
+    <circle cx="1500" cy="430" r="34"/>
+  </g>
+
+  <!-- stage floor -->
+  <rect x="0" y="640" width="1600" height="260" fill="url(#floor)"/>
+  <ellipse cx="800" cy="660" rx="640" ry="60" fill="#ffffff" opacity="0.05"/>
+
+  <!-- presentation screen -->
+  <g>
+    <rect x="560" y="120" width="700" height="400" rx="14" fill="#3a200f"/>
+    <rect x="576" y="136" width="668" height="368" rx="8" fill="url(#screen)"/>
+    <!-- slide content lines -->
+    <rect x="620" y="180" width="360" height="34" rx="6" fill="#ffffff" opacity="0.92"/>
+    <rect x="620" y="240" width="560" height="16" rx="6" fill="#ffffff" opacity="0.5"/>
+    <rect x="620" y="272" width="520" height="16" rx="6" fill="#ffffff" opacity="0.5"/>
+    <rect x="620" y="304" width="440" height="16" rx="6" fill="#ffffff" opacity="0.5"/>
+    <!-- code/app mock blocks -->
+    <rect x="620" y="356" width="150" height="110" rx="10" fill="#ffffff" opacity="0.85"/>
+    <rect x="790" y="356" width="150" height="110" rx="10" fill="#ffffff" opacity="0.6"/>
+    <rect x="960" y="356" width="220" height="110" rx="10" fill="#ffffff" opacity="0.4"/>
+    <!-- screen stand -->
+    <rect x="900" y="520" width="20" height="120" fill="#3a200f"/>
+    <rect x="820" y="636" width="180" height="14" rx="6" fill="#3a200f"/>
+  </g>
+
+  <!-- presenter silhouette -->
+  <g fill="#2a1408">
+    <circle cx="380" cy="430" r="48"/>
+    <path d="M300 660 q0 -150 80 -150 q80 0 80 150 z"/>
+    <!-- arm pointing to screen -->
+    <path d="M450 520 q70 -20 120 -70 l16 26 q-60 50 -126 70 z"/>
+  </g>
+  <!-- podium -->
+  <g fill="#4a2814">
+    <rect x="250" y="560" width="120" height="100" rx="8"/>
+    <rect x="262" y="576" width="96" height="14" rx="4" fill="#D97757"/>
+  </g>
+
+  <!-- audience silhouettes -->
+  <g fill="#1d0f07">
+    <!-- back row (smaller) -->
+    <g opacity="0.85">
+      <circle cx="640" cy="720" r="26"/><rect x="610" y="744" width="60" height="80" rx="20"/>
+      <circle cx="760" cy="720" r="26"/><rect x="730" y="744" width="60" height="80" rx="20"/>
+      <circle cx="880" cy="720" r="26"/><rect x="850" y="744" width="60" height="80" rx="20"/>
+      <circle cx="1000" cy="720" r="26"/><rect x="970" y="744" width="60" height="80" rx="20"/>
+      <circle cx="1120" cy="720" r="26"/><rect x="1090" y="744" width="60" height="80" rx="20"/>
+      <circle cx="1240" cy="720" r="26"/><rect x="1210" y="744" width="60" height="80" rx="20"/>
+    </g>
+    <!-- front row (larger) -->
+    <g>
+      <circle cx="700" cy="800" r="34"/><rect x="660" y="832" width="80" height="80" rx="26"/>
+      <circle cx="850" cy="800" r="34"/><rect x="810" y="832" width="80" height="80" rx="26"/>
+      <circle cx="1000" cy="800" r="34"/><rect x="960" y="832" width="80" height="80" rx="26"/>
+      <circle cx="1150" cy="800" r="34"/><rect x="1110" y="832" width="80" height="80" rx="26"/>
+      <circle cx="1300" cy="800" r="34"/><rect x="1260" y="832" width="80" height="80" rx="26"/>
+    </g>
+  </g>
+</svg>

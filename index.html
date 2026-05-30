@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ノーコードでClaude Codeを使ったアプリ制作｜無料オンラインウェビナー</title>
+<meta name="description" content="コードを書かずに、アイデアを動くアプリへ。Claude Codeを使ったノーコードアプリ制作の実践がわかる無料オンラインウェビナー。" />
+<style>
+  :root{
+    --teal:#D97757;
+    --teal-dark:#C15F3C;
+    --teal-light:#FBEEE7;
+    --ink:#2B2017;
+    --gray:#6E5F54;
+    --line:#EFE6DF;
+    --bg-soft:#FBF7F4;
+    --white:#ffffff;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(217,119,87,.14);
+    --max:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;
+    color:var(--ink);
+    line-height:1.8;
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px;}
+  .btn{
+    display:inline-block;background:var(--teal);color:#fff;font-weight:700;
+    padding:15px 34px;border-radius:999px;font-size:1rem;border:none;cursor:pointer;
+    box-shadow:0 8px 20px rgba(217,119,87,.32);transition:transform .15s ease,background .15s ease;
+    text-align:center;
+  }
+  .btn:hover{background:var(--teal-dark);transform:translateY(-2px);box-shadow:0 10px 24px rgba(217,119,87,.42);}
+  .btn-lg{padding:18px 48px;font-size:1.1rem;}
+  .btn-ghost{background:#fff;color:var(--teal);border:2px solid var(--teal);box-shadow:none;}
+  .btn-ghost:hover{background:var(--teal-light);}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.05rem;}
+  .logo .mark{width:30px;height:30px;border-radius:8px;background:var(--teal);display:grid;place-items:center;color:#fff;font-weight:900;}
+  .nav-right{display:flex;align-items:center;gap:18px;}
+  .nav-link{color:var(--gray);font-size:.92rem;font-weight:600;}
+  .nav-link:hover{color:var(--teal);}
+  .nav .btn{padding:11px 24px;font-size:.92rem;box-shadow:none;}
+
+  /* Hero */
+  .hero{
+    position:relative;
+    background:linear-gradient(115deg,rgba(46,26,15,.82) 0%,rgba(193,95,60,.55) 55%,rgba(217,119,87,.30) 100%),url("seminar-bg.svg");
+    background-size:cover;background-position:center;
+    padding:64px 0 72px;overflow:hidden;color:#fff;
+  }
+  .hero h1,.hero .lead,.hero .meta{color:#fff;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;}
+  .badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;}
+  .badge{background:#fff;border:1px solid var(--teal);color:var(--teal-dark);font-weight:700;font-size:.8rem;padding:6px 14px;border-radius:999px;}
+  .badge.solid{background:var(--teal);color:#fff;border-color:var(--teal);}
+  .hero h1{font-size:2.6rem;line-height:1.35;margin:0 0 18px;font-weight:900;letter-spacing:.01em;}
+  .hero h1{text-shadow:0 2px 18px rgba(0,0,0,.35);}
+  .hero h1 .hl{color:#FFD2BE;}
+  .hero .lead{font-size:1.12rem;color:rgba(255,255,255,.92);margin:0 0 28px;text-shadow:0 1px 10px rgba(0,0,0,.3);}
+  .hero .meta{font-size:.92rem;color:rgba(255,255,255,.9);margin-top:16px;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .hero-art{position:relative;}
+  .hero-card{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:22px;border:1px solid var(--line);}
+  .hero-card .row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .hero-card .row:last-child{border-bottom:none;}
+  .dot{width:12px;height:12px;border-radius:50%;flex:none;}
+  .chatline{background:var(--bg-soft);border-radius:10px;padding:10px 14px;font-size:.86rem;color:var(--gray);margin:8px 0;}
+  .chatline.you{background:var(--teal-light);color:var(--teal-dark);font-weight:600;}
+
+  /* Sections */
+  section{padding:74px 0;}
+  .alt{background:var(--bg-soft);}
+  .sec-head{text-align:center;max-width:720px;margin:0 auto 46px;}
+  .eyebrow{color:var(--teal);font-weight:800;letter-spacing:.14em;font-size:.8rem;text-transform:uppercase;margin-bottom:10px;}
+  h2{font-size:1.9rem;font-weight:900;margin:0 0 14px;line-height:1.4;}
+  .sec-head p{color:var(--gray);margin:0;}
+
+  /* Cards grid */
+  .grid{display:grid;gap:22px;}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;transition:transform .18s ease,box-shadow .18s ease;}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .card .ico{width:48px;height:48px;border-radius:12px;background:var(--teal-light);color:var(--teal);display:grid;place-items:center;font-size:1.4rem;margin-bottom:16px;}
+  .card h3{margin:0 0 8px;font-size:1.12rem;}
+  .card p{margin:0;color:var(--gray);font-size:.95rem;}
+  .num{font-weight:900;color:var(--teal);font-size:.85rem;letter-spacing:.1em;}
+
+  /* About */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;}
+  .about p{color:var(--gray);}
+  .keyword-list{list-style:none;padding:0;margin:18px 0 0;}
+  .keyword-list li{padding:8px 0 8px 30px;position:relative;}
+  .keyword-list li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:900;}
+
+  /* Problems */
+  .problems{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .problem{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:22px;}
+  .problem .q{font-weight:800;color:var(--ink);}
+  .problem p{color:var(--gray);margin:8px 0 0;font-size:.92rem;}
+
+  /* Agenda */
+  .agenda{max-width:760px;margin:0 auto;}
+  .step{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);}
+  .step:last-child{border-bottom:none;}
+  .step .n{flex:none;width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;font-weight:900;display:grid;place-items:center;}
+  .step h3{margin:4px 0 4px;font-size:1.08rem;}
+  .step p{margin:0;color:var(--gray);font-size:.94rem;}
+
+  /* Voices */
+  .voice{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;}
+  .voice .stars{color:#f5b301;letter-spacing:2px;margin-bottom:10px;}
+  .voice blockquote{margin:0 0 16px;font-size:1rem;color:var(--ink);}
+  .voice .who{display:flex;align-items:center;gap:12px;}
+  .avatar{width:44px;height:44px;border-radius:50%;background:var(--teal-light);color:var(--teal-dark);display:grid;place-items:center;font-weight:800;}
+  .voice .who small{color:var(--gray);}
+
+  /* Speaker */
+  .speaker{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;max-width:820px;margin:0 auto;}
+  .speaker .photo{width:180px;height:180px;border-radius:18px;background:linear-gradient(150deg,var(--teal),var(--teal-dark));display:grid;place-items:center;color:#fff;font-size:3rem;font-weight:900;}
+  .speaker h3{margin:0 0 4px;font-size:1.3rem;}
+  .speaker .title{color:var(--teal);font-weight:700;margin:0 0 12px;}
+  .speaker p{color:var(--gray);margin:0;}
+
+  /* Company */
+  .company{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;max-width:980px;margin:0 auto;}
+  .company .logo-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:40px;text-align:center;box-shadow:var(--shadow);}
+  .company .logo-mark{width:72px;height:72px;border-radius:18px;background:var(--teal);color:#fff;font-weight:900;font-size:2rem;display:grid;place-items:center;margin:0 auto 16px;}
+  .company .logo-box .cname{font-weight:900;font-size:1.25rem;margin:0 0 4px;}
+  .company .logo-box .ctag{color:var(--gray);font-size:.9rem;margin:0;}
+  .company h2{font-size:1.6rem;}
+  .company p{color:var(--gray);}
+  .company .biz{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px;}
+  .company .biz li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;}
+  .company .biz .bi{flex:none;width:36px;height:36px;border-radius:9px;background:var(--teal-light);color:var(--teal);display:grid;place-items:center;font-size:1.1rem;}
+  .company .biz strong{display:block;}
+  .company .biz span{color:var(--gray);font-size:.88rem;}
+
+  /* Overview table */
+  .overview{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+  .overview .trow{display:grid;grid-template-columns:180px 1fr;border-bottom:1px solid var(--line);}
+  .overview .trow:last-child{border-bottom:none;}
+  .overview .th{background:var(--bg-soft);font-weight:800;padding:16px 20px;}
+  .overview .td{padding:16px 20px;color:var(--gray);}
+
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto;}
+  .faq-item{border:1px solid var(--line);border-radius:12px;margin-bottom:14px;background:#fff;overflow:hidden;}
+  .faq-q{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:20px 56px 20px 22px;font-size:1rem;font-weight:700;color:var(--ink);position:relative;}
+  .faq-q::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);color:var(--teal);font-size:1.5rem;font-weight:300;transition:transform .2s;}
+  .faq-item.open .faq-q::after{content:"−";}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;color:var(--gray);}
+  .faq-a p{margin:0;padding:0 22px 20px;}
+
+  /* Form / final CTA */
+  .cta-final{background:linear-gradient(160deg,var(--teal) 0%,var(--teal-dark) 100%);color:#fff;}
+  .cta-final h2{color:#fff;}
+  .cta-final .sec-head p{color:rgba(255,255,255,.9);}
+  .form-card{max-width:640px;margin:0 auto;background:#fff;color:var(--ink);border-radius:18px;padding:36px;box-shadow:0 20px 50px rgba(0,0,0,.2);}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-weight:700;margin-bottom:6px;font-size:.92rem;}
+  .field .req{color:#e2574c;font-size:.8rem;margin-left:6px;}
+  .field input,.field textarea{
+    width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--bg-soft);
+  }
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--teal);background:#fff;}
+  .form-card .btn{width:100%;}
+  .privacy-note{font-size:.8rem;color:var(--gray);text-align:center;margin-top:14px;}
+  .form-done{display:none;text-align:center;padding:30px 10px;}
+  .form-done .check{width:64px;height:64px;border-radius:50%;background:var(--teal-light);color:var(--teal);display:grid;place-items:center;font-size:2rem;margin:0 auto 16px;}
+  .form-done h3{margin:0 0 8px;font-size:1.3rem;}
+  .form-done p{color:var(--gray);margin:0;}
+
+  /* Footer */
+  footer{background:#2B2017;color:#b8a89b;padding:40px 0;font-size:.88rem;}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .foot a{color:#cfe0e6;}
+  .foot a:hover{color:#fff;}
+  .foot .logo{color:#fff;}
+
+  /* Reveal animation */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* Responsive */
+  @media(max-width:880px){
+    .hero-grid,.about,.grid-3,.grid-2,.problems,.speaker,.company{grid-template-columns:1fr;}
+    .hero h1{font-size:2rem;}
+    h2{font-size:1.55rem;}
+    .nav-link{display:none;}
+    .speaker{text-align:center;}
+    .speaker .photo{margin:0 auto;}
+    .overview .trow{grid-template-columns:96px 1fr;}
+    section{padding:54px 0;}
+    .nav .btn{white-space:nowrap;padding:10px 16px;font-size:.82rem;}
+    .logo{font-size:.95rem;}
+  }
+  @media(max-width:880px){
+    .hero{
+      background:
+        linear-gradient(160deg,rgba(46,26,15,.78) 0%,rgba(193,95,60,.5) 60%,rgba(217,119,87,.32) 100%),
+        #C15F3C url("seminar-bg.svg");
+      background-repeat:no-repeat,no-repeat;
+      background-size:cover,100% auto;
+      background-position:center,center top;
+    }
+  }
+  @media(max-width:420px){
+    .hero h1{font-size:1.7rem;}
+    .badges{gap:7px;}
+    .badge{font-size:.72rem;padding:5px 10px;}
+    .hero-cta .btn-lg{width:100%;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="mark">C</span>Claude Code Webinar</a>
+    <div class="nav-right">
+      <a href="#about" class="nav-link">概要</a>
+      <a href="#agenda" class="nav-link">プログラム</a>
+      <a href="#faq" class="nav-link">よくある質問</a>
+      <a href="#company" class="nav-link">会社紹介</a>
+      <a href="#apply" class="btn">無料で申し込む</a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="top" style="padding-top:48px;">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badges">
+        <span class="badge solid">参加無料</span>
+        <span class="badge">オンライン開催</span>
+        <span class="badge">初心者歓迎</span>
+      </div>
+      <h1>ノーコードで、<br><span class="hl">Claude Code</span>を使った<br>アプリ制作。</h1>
+      <p class="lead">コードを書かずに、アイデアをそのまま動くアプリへ。AIに話しかけるだけでアプリが形になる ―― その全工程を、実演しながらお見せします。</p>
+      <div class="hero-cta">
+        <a href="#apply" class="btn btn-lg">今すぐ無料で申し込む</a>
+        <a href="#about" class="btn btn-ghost">内容を見る</a>
+      </div>
+      <p class="meta">📅 2026年7月1日(水) 13:00–14:00 ｜ 💻 オンライン(Zoom) ｜ 🎁 当日資料プレゼント</p>
+    </div>
+    <div class="hero-art">
+      <div class="hero-card">
+        <div class="row"><span class="dot" style="background:#f5605a;"></span><span class="dot" style="background:#f5b301;"></span><span class="dot" style="background:var(--teal);"></span><small style="margin-left:auto;color:var(--gray);">Claude Code</small></div>
+        <div class="chatline you">「予約管理アプリを作りたい」</div>
+        <div class="chatline">承知しました。フォームと一覧画面を作成します…</div>
+        <div class="chatline">✅ 画面を生成しました</div>
+        <div class="chatline">✅ データ保存を接続しました</div>
+        <div class="chatline you">「カレンダー表示も追加して」</div>
+        <div class="chatline">✅ カレンダーを追加しました 🎉</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">About</div>
+      <h2>このウェビナーとは</h2>
+      <p>「ノーコード × Claude Code」で、プログラミング未経験でもアプリが作れる時代の実践方法を学ぶオンライン講座です。</p>
+    </div>
+    <div class="about">
+      <div>
+        <p>Claude Code は、自然言語で指示するだけでアプリの画面・処理・データ連携までを組み立てられるAI開発ツールです。本ウェビナーでは、専門知識ゼロの状態から、実際にひとつのアプリを完成させるまでの流れをライブで実演。</p>
+        <p>「自分のアイデアを形にしたいけれど、コードが書けない」――そんな方が、その日から手を動かせるようになることを目指します。</p>
+        <ul class="keyword-list">
+          <li>コードを1行も書かずにアプリを制作</li>
+          <li>AIへの「伝え方」のコツがわかる</li>
+          <li>作ったアプリを公開するところまで体験</li>
+        </ul>
+      </div>
+      <div class="hero-card" style="box-shadow:var(--shadow);">
+        <div class="row"><span class="num">01</span>&nbsp;&nbsp;やりたいことを言葉で伝える</div>
+        <div class="row"><span class="num">02</span>&nbsp;&nbsp;Claude Code が画面と処理を生成</div>
+        <div class="row"><span class="num">03</span>&nbsp;&nbsp;その場で確認・微調整</div>
+        <div class="row"><span class="num">04</span>&nbsp;&nbsp;公開してすぐ使える</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Benefits</div>
+      <h2>参加するメリット</h2>
+      <p>このウェビナーに参加すると、こんな変化が得られます。</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal"><div class="ico">🚀</div><h3>開発知識ゼロでもOK</h3><p>専門用語や環境構築でつまずかない、はじめの一歩を丁寧に解説します。</p></div>
+      <div class="card reveal"><div class="ico">⚡</div><h3>制作スピードが激変</h3><p>これまで数週間かかっていた試作が、数十分で形になる感覚を体験できます。</p></div>
+      <div class="card reveal"><div class="ico">💰</div><h3>外注コストを削減</h3><p>小さなアプリやツールは自分で作れるように。発注の前にまず試せます。</p></div>
+      <div class="card reveal"><div class="ico">🎯</div><h3>その日から実践できる</h3><p>視聴して終わりではなく、終了後すぐに自分のアイデアを試せる構成です。</p></div>
+      <div class="card reveal"><div class="ico">🧩</div><h3>応用の引き出しが増える</h3><p>業務効率化・副業・社内ツールなど、活用シーンの具体例を多数紹介。</p></div>
+      <div class="card reveal"><div class="ico">🎁</div><h3>当日資料をプレゼント</h3><p>実演で使ったプロンプト例や手順をまとめた資料を参加者全員に配布します。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Problems -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Problem</div>
+      <h2>こんな課題はありませんか?</h2>
+      <p>ひとつでも当てはまる方は、ぜひご参加ください。</p>
+    </div>
+    <div class="problems">
+      <div class="problem reveal"><div class="q">作りたいけど作れない</div><p>アイデアはあるのに、プログラミングの壁で手が止まってしまう。</p></div>
+      <div class="problem reveal"><div class="q">外注は高くて時間がかかる</div><p>ちょっとしたツールでも、依頼すると費用も納期もかさんでしまう。</p></div>
+      <div class="problem reveal"><div class="q">学習コストが重い</div><p>言語の習得から始めると、完成までのモチベーションが続かない。</p></div>
+      <div class="problem reveal"><div class="q">AIツールが多すぎて迷う</div><p>どれを、どう使えばアプリが作れるのか全体像がつかめない。</p></div>
+      <div class="problem reveal"><div class="q">業務を自分で効率化したい</div><p>毎回の手作業を、自分専用のツールでなんとかしたい。</p></div>
+      <div class="problem reveal"><div class="q">まず一度やってみたい</div><p>本格的に学ぶ前に、雰囲気と手応えを確かめたい。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Agenda -->
+<section class="alt" id="agenda">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Agenda</div>
+      <h2>ウェビナーで学べること</h2>
+      <p>当日は、ひとつのアプリを完成させる流れに沿って進めます。</p>
+    </div>
+    <div class="agenda">
+      <div class="step reveal"><div class="n">1</div><div><h3>ノーコードでの環境準備</h3><p>むずかしい設定は最小限。Claude Code を使い始めるまでをやさしく解説します。</p></div></div>
+      <div class="step reveal"><div class="n">2</div><div><h3>自然言語で要件を伝える</h3><p>「何を作りたいか」をAIに正しく伝えるコツと、プロンプトの型を紹介します。</p></div></div>
+      <div class="step reveal"><div class="n">3</div><div><h3>画面とUIの自動生成</h3><p>入力フォームや一覧画面が、指示だけで組み上がる様子をライブで実演します。</p></div></div>
+      <div class="step reveal"><div class="n">4</div><div><h3>データ連携と保存</h3><p>入力した情報を保存・表示する仕組みを、コードを書かずに追加します。</p></div></div>
+      <div class="step reveal"><div class="n">5</div><div><h3>公開・デプロイ</h3><p>作ったアプリを誰でも使える状態にして、URLを共有するまでを体験します。</p></div></div>
+      <div class="step reveal"><div class="n">6</div><div><h3>運用と改善のコツ</h3><p>あとから機能を足す・直すときの進め方と、つまずきやすい点を共有します。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Features</div>
+      <h2>プログラムの主な特長</h2>
+      <p>初めての方でも置いていかれない、実演中心の構成です。</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal"><span class="num">POINT 01</span><h3 style="margin-top:8px;">すべてライブ実演</h3><p>スライドだけでなく、その場でアプリを作る過程を画面共有でお見せします。</p></div>
+      <div class="card reveal"><span class="num">POINT 02</span><h3 style="margin-top:8px;">コピペで使えるプロンプト</h3><p>そのまま真似できる指示文の例を多数ご用意。再現性を重視します。</p></div>
+      <div class="card reveal"><span class="num">POINT 03</span><h3 style="margin-top:8px;">質疑応答の時間あり</h3><p>チャットで寄せられた疑問に、その場でお答えします。</p></div>
+      <div class="card reveal"><span class="num">POINT 04</span><h3 style="margin-top:8px;">録画アーカイブ配信</h3><p>当日参加できなくても、後日アーカイブで視聴できます。</p></div>
+      <div class="card reveal"><span class="num">POINT 05</span><h3 style="margin-top:8px;">実用テーマで解説</h3><p>予約管理・在庫メモなど、すぐ役立つ題材を扱います。</p></div>
+      <div class="card reveal"><span class="num">POINT 06</span><h3 style="margin-top:8px;">次の一歩がわかる</h3><p>ウェビナー後に何をすればよいか、学習ロードマップを提示します。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Voices -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Voice</div>
+      <h2>参加者の声</h2>
+      <p>過去の開催にご参加いただいた方からの感想です。</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="voice reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>「コードが書けない自分でも、その日のうちに小さなアプリが動いて感動しました。AIへの伝え方が想像以上に大事だとわかったのが収穫です。」</blockquote>
+        <div class="who"><div class="avatar">S</div><div><strong>佐藤 様</strong><br><small>個人事業主 / 30代</small></div></div>
+      </div>
+      <div class="voice reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>「社内ツールをいつも外注していましたが、簡単なものは自分で作れそうだと自信がつきました。実演中心で具体的だったのが良かったです。」</blockquote>
+        <div class="who"><div class="avatar">T</div><div><strong>田中 様</strong><br><small>企業 企画職 / 40代</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Speaker -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Speaker</div>
+      <h2>登壇者紹介</h2>
+    </div>
+    <div class="speaker reveal">
+      <div class="photo">田</div>
+      <div>
+        <h3>田中 貴人</h3>
+        <p class="title">ノーコード開発エバンジェリスト</p>
+        <p>非エンジニア出身ながら、AIツールを活用して数多くの業務アプリを内製化。「誰もがアプリを作れる」をテーマに、初心者向けの講座やワークショップを多数開催。これまでの受講者は累計1,000名以上。むずかしいことを、やさしく伝えることを大切にしています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Overview -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Overview</div>
+      <h2>開催概要</h2>
+    </div>
+    <div class="overview reveal">
+      <div class="trow"><div class="th">日時</div><div class="td">2026年7月1日(水) 13:00 – 14:00</div></div>
+      <div class="trow"><div class="th">開催形式</div><div class="td">オンライン(Zoom) ／ お申し込み後にURLをご案内</div></div>
+      <div class="trow"><div class="th">参加費</div><div class="td">無料</div></div>
+      <div class="trow"><div class="th">定員</div><div class="td">100名(先着順)</div></div>
+      <div class="trow"><div class="th">対象者</div><div class="td">アプリを作ってみたい初心者／非エンジニアの方、業務を効率化したい方</div></div>
+      <div class="trow"><div class="th">持ち物</div><div class="td">PC・インターネット環境(視聴のみでOK)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">FAQ</div>
+      <h2>よくあるご質問</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-q">Q. プログラミング未経験でも参加できますか?</button>
+        <div class="faq-a"><p>はい。本ウェビナーは初心者・非エンジニアの方を主な対象としています。専門用語はその都度かみくだいて説明しますのでご安心ください。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Q. 当日は何か準備が必要ですか?</button>
+        <div class="faq-a"><p>視聴いただくだけならPCとインターネット環境があれば十分です。一緒に手を動かしたい方は、事前にご案内する手順をご確認ください。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Q. 参加費は本当に無料ですか?</button>
+        <div class="faq-a"><p>はい、参加費は無料です。お申し込みフォームからお名前とメールアドレスをご登録いただくだけでご参加いただけます。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Q. 当日都合がつかない場合は?</button>
+        <div class="faq-a"><p>お申し込みいただいた方には、後日アーカイブ動画を配信予定です。リアルタイムで参加できない場合もぜひお申し込みください。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Company -->
+<section class="alt" id="company">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Company</div>
+      <h2>主催会社のご紹介</h2>
+      <p>このウェビナーは、AI活用の現場支援を専門とする私たちが企画・運営しています。</p>
+    </div>
+    <div class="company reveal">
+      <div class="logo-box">
+        <div class="logo-mark">AI</div>
+        <p class="cname">AIスキルビルダー株式会社</p>
+        <p class="ctag">AI Skill Builder Inc.</p>
+      </div>
+      <div>
+        <p>「誰もがAIを使いこなせる社会へ」をミッションに、個人・企業の双方に向けてAI活用の学びと実装を支援しています。ノーコード／AI開発をテーマとしたセミナーの開催から、企業へのAI導入の伴走支援まで、現場で本当に使えるスキルづくりをお手伝いします。</p>
+        <ul class="biz">
+          <li><span class="bi">🎓</span><div><strong>AIセミナー・ウェビナーの開催</strong><span>初心者から実務者まで、レベルに合わせた実践型の講座を定期開催。</span></div></li>
+          <li><span class="bi">🏢</span><div><strong>企業へのAI導入支援</strong><span>業務分析から導入・定着まで、伴走型でAI活用を支援します。</span></div></li>
+          <li><span class="bi">🛠️</span><div><strong>ノーコード開発の内製化支援</strong><span>現場担当者が自らツールを作れる体制づくりをサポートします。</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA / Form -->
+<section class="cta-final" id="apply">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" style="color:#FFD8C7;">Apply</div>
+      <h2>無料ウェビナーに申し込む</h2>
+      <p>下記フォームにご入力ください。折り返し参加用URLをお送りします。</p>
+    </div>
+    <div class="form-card">
+      <form id="applyForm" novalidate>
+        <div class="field">
+          <label>お名前<span class="req">必須</span></label>
+          <input type="text" name="name" placeholder="例)山田 太郎" required />
+        </div>
+        <div class="field">
+          <label>会社名・組織名</label>
+          <input type="text" name="company" placeholder="例)株式会社サンプル(任意)" />
+        </div>
+        <div class="field">
+          <label>メールアドレス<span class="req">必須</span></label>
+          <input type="email" name="email" placeholder="例)you@example.com" required />
+        </div>
+        <div class="field">
+          <label>参加の動機・聞きたいこと</label>
+          <textarea name="message" rows="3" placeholder="任意でご記入ください"></textarea>
+        </div>
+        <button type="submit" class="btn btn-lg">この内容で申し込む</button>
+        <p class="privacy-note">送信することで<a href="#" style="color:var(--teal);">プライバシーポリシー</a>に同意したものとみなします。</p>
+      </form>
+      <div class="form-done" id="formDone">
+        <div class="check">✓</div>
+        <h3>お申し込みありがとうございます</h3>
+        <p>ご登録のメールアドレスへ参加用URLをお送りします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="logo"><span class="mark">C</span>Claude Code Webinar</a>
+    <div style="color:#cfc3b8;">主催：AIスキルビルダー株式会社</div>
+    <div style="display:flex;gap:22px;flex-wrap:wrap;">
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">運営会社</a>
+      <a href="#apply">お申し込み</a>
+    </div>
+    <div style="width:100%;text-align:center;color:#8a7868;font-size:.8rem;">© 2026 AIスキルビルダー株式会社 All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var ans = item.querySelector('.faq-a');
+      var isOpen = item.classList.contains('open');
+      if(isOpen){
+        item.classList.remove('open');
+        ans.style.maxHeight = null;
+      }else{
+        item.classList.add('open');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Demo form submit
+  var form = document.getElementById('applyForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    if(!name || !email){
+      alert('お名前とメールアドレスをご入力ください。');
+      return;
+    }
+    form.style.display = 'none';
+    document.getElementById('formDone').style.display = 'block';
+    document.getElementById('formDone').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  // Reveal on scroll
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
